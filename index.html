@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Monday, Koushik!</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--text:#1b1d2a;--muted:#5e6073;--accent:#b8860b;--accent2:#2b5fd9;--border:#e0dccf;--good:#12805c;--hero1:#fff3d1;--hero2:#dce8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e1a;--card:#141830;--text:#eef0fa;--muted:#9aa0c0;--accent:#f5c451;--accent2:#6c9bff;--border:#262b4a;--good:#4fd6a0;--hero1:#2a2150;--hero2:#0f2a55}}
+:root[data-theme="dark"]{--bg:#0b0e1a;--card:#141830;--text:#eef0fa;--muted:#9aa0c0;--accent:#f5c451;--accent2:#6c9bff;--border:#262b4a;--good:#4fd6a0;--hero1:#2a2150;--hero2:#0f2a55}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+.hero{border-radius:20px;padding:34px 20px;text-align:center;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--border);position:relative;overflow:hidden}
+.bn{font-size:1.1rem;color:var(--accent);font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:.3rem 0 .6rem}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);max-width:34em;margin:0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.tag{padding:5px 12px;border-radius:99px;background:var(--card);border:1px solid var(--border);font-size:.85rem;font-weight:600}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--accent);color:#1b1500}
+button.alt{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
+button:active{transform:scale(.97)}
+section{margin-top:18px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+h2{margin:0 0 4px;font-size:1.25rem}
+.muted{color:var(--muted);font-size:.9rem}
+.ctrl{margin:14px 0 4px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem}
+.ctrl output{color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.stat small{display:block;color:var(--muted)}
+.stat b{font-size:1.25rem}
+.stat.big b{color:var(--good)}
+.chartwrap{overflow-x:auto}
+svg{width:100%;height:auto;display:block}
+.mission{font-size:1.1rem;font-weight:600;min-height:3.4em;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.sign{text-align:center;margin:26px 0 12px}
+.sign p{margin:.2rem 0}
+.sign .big{font-size:1.2rem;font-weight:700}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <div class="hero">
+    <div class="bn">শুভ সোমবার, কৌশিক!</div>
+    <h1>Happy Monday,<br><span id="typed"></span></h1>
+    <p class="sub">Fifteen years old, from Bengal, and already thinking about markets, money and AI like a founder. This page is built just for you.</p>
+    <div class="tags"><span class="tag">📈 Share market</span><span class="tag">🤖 AI</span><span class="tag">💰 Money mindset</span><span class="tag">🔥 Super focused</span></div>
+    <div class="row" style="justify-content:center;margin-top:18px"><button id="party">Start my Monday 🚀</button></div>
+  </div>
+
+  <section>
+    <h2>📈 Koushik’s Future Wealth Simulator</h2>
+    <p class="muted">Play with the numbers and see the power of starting early. Time is your biggest edge at 15.</p>
+    <div class="ctrl"><label>Invest every month <output id="oM"></output></label><input type="range" id="m" min="500" max="50000" step="500" value="2000"></div>
+    <div class="ctrl"><label>Yearly return (assumed) <output id="oR"></output></label><input type="range" id="r" min="4" max="20" step="1" value="12"></div>
+    <div class="ctrl"><label>For how many years <output id="oY"></output></label><input type="range" id="y" min="1" max="40" step="1" value="20"></div>
+    <div class="stats">
+      <div class="stat"><small>You put in</small><b id="sIn"></b></div>
+      <div class="stat big"><small id="sAge"></small><b id="sVal"></b></div>
+    </div>
+    <div class="chartwrap"><svg id="chart" viewBox="0 0 600 260" role="img" aria-label="Growth chart"></svg></div>
+    <p class="muted">Gold line is your total value, grey is what you invested. Real markets go up and down, so this is just a fun, simple calculation and not financial advice.</p>
+  </section>
+
+  <section>
+    <h2>🎯 Today’s Monday Mission</h2>
+    <p class="muted">Tap for a mission picked for a future market and AI builder.</p>
+    <div class="mission" id="mission">Tap the button to get your mission.</div>
+    <div class="row"><button id="newM">Give me a mission</button><button class="alt" id="newQ">Give me a quote</button></div>
+  </section>
+
+  <div class="sign">
+    <p class="big">Have a great week, Koushik! 💛</p>
+    <p class="muted">Keep learning, keep building, and keep that focus. Big things are coming for you.</p>
+    <p style="margin-top:14px">Your friend,<br><b style="color:var(--accent);font-size:1.3rem">Amithesh</b></p>
+  </div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+
+/* typed name */
+(function(){const t="Koushik 👋";let i=0;const el=$("typed");(function s(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(s,140)})()})();
+
+/* wealth simulator */
+function calc(){
+  const m=+$("m").value,r=+$("r").value/100,y=+$("y").value;
+  $("oM").textContent=fmt(m)+"/mo";$("oR").textContent=r*100+"%";$("oY").textContent=y+" yrs";
+  let bal=0,inv=0;const pts=[{inv:0,bal:0}];
+  for(let k=1;k<=y*12;k++){bal=bal*(1+r/12)+m;inv+=m;if(k%12===0)pts.push({inv,bal})}
+  $("sIn").textContent=fmt(inv);$("sVal").textContent=fmt(bal);$("sAge").textContent="Value at age "+(15+y);
+  const W=600,H=260,pl=10,pr=10,pt=14,pb=26,max=Math.max(bal,1);
+  const X=i=>pl+(W-pl-pr)*i/Math.max(pts.length-1,1),Y=v=>H-pb-(H-pb-pt)*v/max;
+  const line=k=>pts.map((p,i)=>X(i).toFixed(1)+","+Y(p[k]).toFixed(1)).join(" ");
+  const area=line("bal")+" "+X(pts.length-1)+","+(H-pb)+" "+X(0)+","+(H-pb);
+  $("chart").innerHTML=
+   '<polygon points="'+area+'" fill="var(--accent)" opacity=".15"/>'+
+   '<polyline points="'+line("inv")+'" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linejoin="round"/>'+
+   '<polyline points="'+line("bal")+'" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'+
+   '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--border)"/>'+
+   '<text x="'+pl+'" y="'+(H-8)+'" fill="var(--muted)" font-size="12">Age 15</text>'+
+   '<text x="'+(W-pr)+'" y="'+(H-8)+'" fill="var(--muted)" font-size="12" text-anchor="end">Age '+(15+y)+'</text>';
+}
+["m","r","y"].forEach(id=>$(id).addEventListener("input",calc));calc();
+
+/* missions and quotes */
+const missions=[
+ "Read one company’s annual report summary and write 3 things you learned.",
+ "Build a tiny AI project today, even a simple chatbot or a prompt you improve 5 times.",
+ "Pick one stock you like and note down why it makes money. Do not buy, just study.",
+ "Learn one new market word today, like P/E ratio, dividend or market cap, and explain it to a friend.",
+ "Spend 30 focused minutes with no phone, learning one skill that compounds.",
+ "Ask an AI to explain compound interest like you are 10, then explain it back in your own words.",
+ "Track every rupee you spend today. Great investors know where money goes.",
+ "Write down one goal for this week and one tiny step you can finish by tonight."
+];
+const quotes=[
+ "“Compound interest is the eighth wonder of the world.” Often credited to Einstein, and the idea is solid either way.",
+ "Be fearful when others are greedy, and greedy when others are fearful. That is Warren Buffett’s famous idea.",
+ "The best time to plant a tree was 20 years ago. The second best time is now.",
+ "Small daily improvements add up to massive results over time.",
+ "Focus is saying no to a hundred good ideas so you can build the one great one."
+];
+let mi=-1,qi=-1;
+$("newM").onclick=()=>{let n;do{n=Math.floor(Math.random()*missions.length)}while(n===mi);mi=n;$("mission").textContent="🎯 "+missions[n]};
+$("newQ").onclick=()=>{let n;do{n=Math.floor(Math.random()*quotes.length)}while(n===qi);qi=n;$("mission").textContent="💡 "+quotes[n]};
+
+/* confetti */
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+size();addEventListener("resize",size);
+function burst(){
+  const cols=["#f5c451","#6c9bff","#4fd6a0","#ff7a90","#c58bff"],d=devicePixelRatio;
+  for(let i=0;i<140;i++)parts.push({x:cv.width/2,y:cv.height*.35,vx:(Math.random()-.5)*16*d,vy:(Math.random()*-14-2)*d,s:(4+Math.random()*5)*d,c:cols[i%5],r:Math.random()*6,l:140});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35*devicePixelRatio;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/40);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  raf=parts.length?requestAnimationFrame(tick):0;
+}
+$("party").onclick=()=>{burst();$("newM").click();$("newM").scrollIntoView({behavior:"smooth",block:"center"})};
+setTimeout(burst,600);
+</script>
+</body>
+</html>
